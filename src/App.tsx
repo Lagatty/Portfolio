@@ -20,6 +20,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { ProjectArtwork } from './components/ProjectArtwork';
 import { LightboxModal } from './components/LightboxModal';
+import { Background3D } from './components/Background3D';
 import {
   PROFILE,
   PROJECTS,
@@ -87,10 +88,13 @@ export default function App() {
       };
 
   return (
-    <div className="min-h-screen bg-[#06090F] text-slate-100">
-      <Navbar />
+    <div className="relative min-h-screen bg-[#06090F] text-slate-100">
+      <Background3D />
 
-      <main>
+      <div className="relative z-10">
+        <Navbar />
+
+        <main>
         {/* HERO SECTION */}
         <section
           id="inicio"
@@ -194,7 +198,7 @@ export default function App() {
         {/* SOBRE MÍ */}
         <section
           id="sobre-mi"
-          className="border-t border-slate-800/70 bg-[#070B12] py-16 sm:py-24"
+          className="border-t border-slate-800/70 bg-[#070B12]/70 py-16 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -297,7 +301,7 @@ export default function App() {
         {/* PROYECTOS */}
         <section
           id="proyectos"
-          className="border-t border-slate-800/70 bg-[#070B12] py-16 sm:py-24"
+          className="border-t border-slate-800/70 bg-[#070B12]/70 py-16 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -636,6 +640,7 @@ export default function App() {
           ctaLabel={lightboxProject.ctaLabel}
         />
       )}
+      </div>
     </div>
   );
 }
