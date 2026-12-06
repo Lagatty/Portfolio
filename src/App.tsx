@@ -18,9 +18,10 @@ import {
   Workflow,
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
-import { ProjectArtwork } from './components/ProjectArtwork';
 import { LightboxModal } from './components/LightboxModal';
 import { Background3D } from './components/Background3D';
+import { PixelDitherFade } from './components/PixelDitherFade';
+import { PortraitParticles } from './components/PortraitParticles';
 import {
   PROFILE,
   PROJECTS,
@@ -106,15 +107,15 @@ export default function App() {
               {...fadeUp}
               className="flex flex-col justify-center lg:col-span-7"
             >
-              <p className="text-xs font-medium tracking-wide text-sky-400 sm:text-sm">
+              <p className="font-mono-tech text-xs font-medium tracking-wide text-sky-400 sm:text-sm">
                 PUCV · Ingeniería Informática · Valparaíso
               </p>
 
-              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-50 text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-50 text-balance sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]">
                 {PROFILE.name}
               </h1>
 
-              <p className="mt-4 max-w-2xl font-display text-lg font-medium leading-snug text-slate-200 sm:text-xl">
+              <p className="mt-4 max-w-2xl text-lg font-medium leading-snug text-slate-200 sm:text-xl">
                 {PROFILE.role}
               </p>
 
@@ -153,13 +154,16 @@ export default function App() {
             >
               <div className="relative aspect-square w-64 sm:w-80 lg:w-[340px] overflow-hidden rounded-full border border-slate-700/80 bg-[#0A0E17] ring-1 ring-sky-400/20 ring-offset-8 ring-offset-[#06090F]">
                 {!photoError ? (
-                  <img
-                    src={PROFILE.photoSrc}
-                    alt={PROFILE.photoAlt}
-                    referrerPolicy="no-referrer"
-                    onError={() => setPhotoError(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
+                  <>
+                    <img
+                      src={PROFILE.photoSrc}
+                      alt={PROFILE.photoAlt}
+                      referrerPolicy="no-referrer"
+                      onError={() => setPhotoError(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <PortraitParticles imageSrc={PROFILE.photoSrc} />
+                  </>
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#090D16] p-8 text-center">
                     <span className="font-display text-3xl font-bold tracking-tight text-slate-200">
@@ -189,7 +193,7 @@ export default function App() {
             <div className="px-6 py-4">
               <p className="text-xs text-slate-400">Enfoque Técnico</p>
               <p className="mt-1 font-display text-sm font-semibold text-slate-100">
-                Unreal Engine (C++) · Python · n8n
+                Unreal Engine (C++) · Python · Java / SQL
               </p>
             </div>
           </div>
@@ -259,7 +263,7 @@ export default function App() {
                 Habilidades técnicas
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-400 sm:text-base">
-                Stack orientado al desarrollo en tiempo real, programación de software, entrenamiento de modelos con Python y automatización de flujos.
+                Stack orientado al desarrollo en tiempo real, programación de software y entrenamiento de modelos con Python en entornos de laboratorio.
               </p>
             </div>
 
@@ -310,7 +314,7 @@ export default function App() {
                   Proyectos
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-slate-400 sm:text-base">
-                  Experiencias interactivas publicadas en Realidad Virtual, videojuegos en Unreal Engine y flujos automatizados en desarrollo.
+                  Experiencias interactivas publicadas en Realidad Virtual y videojuegos desarrollados con Unreal Engine.
                 </p>
               </div>
 
@@ -342,7 +346,7 @@ export default function App() {
             </div>
 
             {filteredProjects.length > 0 ? (
-              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid gap-6 md:grid-cols-2">
                 {filteredProjects.map((project) => {
                   const hasImgError = projectImgErrors[project.id];
                   const canExpand = Boolean(project.imageSrc && !hasImgError);
@@ -377,13 +381,11 @@ export default function App() {
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
                             />
-                            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-sm transition-colors group-hover:bg-sky-500 group-hover:text-slate-950">
+                            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors group-hover:bg-sky-500 group-hover:text-slate-950">
                               <Expand className="h-3 w-3" />
                               <span>Ampliar</span>
                             </span>
                           </button>
-                        ) : project.artworkVariant ? (
-                          <ProjectArtwork variant={project.artworkVariant} />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center bg-[#0C121E] px-6 text-center">
                             <span className="font-display text-sm font-medium text-slate-400">
@@ -472,7 +474,7 @@ export default function App() {
                   Proyectos de IA &amp; Python en preparación
                 </h3>
                 <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-400">
-                  Actualmente estoy organizando mis proyectos académicos de entrenamiento de modelos en Python y automatizaciones con IA para publicarlos próximamente en este portafolio.
+                  Actualmente estoy organizando mis proyectos académicos de entrenamiento de modelos en Python realizados en laboratorio para publicarlos próximamente en este portafolio.
                 </p>
                 <button
                   type="button"
@@ -499,7 +501,7 @@ export default function App() {
                     Contacto y redes
                   </h2>
                   <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-slate-400 sm:text-base">
-                    ¿Interesado en colaborar en desarrollo de software, experiencias VR con Unreal Engine o flujos de automatización? Escríbeme directamente por correo o conecta en LinkedIn.
+                    ¿Interesado en colaborar en desarrollo de software, experiencias VR con Unreal Engine o proyectos tecnológicos? Escríbeme directamente por correo o conecta en LinkedIn.
                   </p>
                 </div>
 
@@ -641,6 +643,8 @@ export default function App() {
         />
       )}
       </div>
+
+      <PixelDitherFade />
     </div>
   );
 }
