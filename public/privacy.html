@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidad — Alchemical Mortar | Voracium Studios</title>
+    <meta
+      name="description"
+      content="Política de Privacidad de Alchemical Mortar, desarrollado por Voracium Studios."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #06090f;
+        --bg-surface: #0a0f18;
+        --bg-elevated: #0e1626;
+        --border-hairline: rgba(30, 41, 59, 0.9);
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent-sky: #38bdf8;
+        --accent-sky-soft: rgba(56, 189, 248, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-canvas);
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: rgba(6, 9, 15, 0.95);
+      }
+
+      .topbar-inner {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-decoration: none;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .back-link {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--accent-sky);
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        background-color: var(--accent-sky-soft);
+        transition: border-color 150ms ease, background-color 150ms ease;
+        white-space: nowrap;
+      }
+
+      .back-link:hover {
+        border-color: var(--accent-sky);
+        background-color: rgba(56, 189, 248, 0.2);
+      }
+
+      .container {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+
+      .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        padding: 32px 28px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding: 56px 24px 80px;
+        }
+        .card {
+          padding: 44px 44px;
+        }
+      }
+
+      .kicker {
+        margin: 0 0 10px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: var(--accent-sky);
+        letter-spacing: 0.03em;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-size: clamp(1.85rem, 4vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--text-primary);
+      }
+
+      .meta-row {
+        margin-top: 14px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .intro {
+        margin-top: 24px;
+        font-size: 1rem;
+        color: var(--text-secondary);
+      }
+
+      h2 {
+        margin: 32px 0 12px;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      p {
+        margin: 0 0 14px;
+        font-size: 0.96875rem;
+      }
+
+      ul {
+        margin: 10px 0 16px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+        font-size: 0.96875rem;
+      }
+
+      strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      a {
+        color: var(--accent-sky);
+        text-underline-offset: 4px;
+      }
+
+      a:hover {
+        color: #7dd3fc;
+      }
+
+      .contact-box {
+        margin-top: 16px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-elevated);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .contact-label {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .contact-email {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .footer {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 0 20px 40px;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="./" class="brand">Francisco Gatica</a>
+        <a href="./" class="back-link">← Volver al Portafolio</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="card">
+        <p class="kicker">Voracium Studios · Google Play</p>
+        <h1>Política de Privacidad — Alchemical Mortar</h1>
+        <p class="meta-row">
+          Última actualización: 15 de diciembre de 2026 · Aplicación: Alchemical Mortar
+        </p>
+
+        <p class="intro">
+          <strong>Voracium Studios</strong> (desarrollado por Francisco Gatica) creó el juego móvil
+          <strong>Alchemical Mortar</strong> como una aplicación gratuita con publicidad. Este
+          servicio se proporciona sin costo y está destinado a utilizarse tal cual.
+        </p>
+
+        <h2>1. Recopilación y uso de información</h2>
+        <p>
+          El desarrollador no solicita ni almacena directamente datos personales identificables
+          (como nombre, correo electrónico o ubicación exacta) dentro de sus propios servidores. El
+          progreso del juego se guarda de forma local en el dispositivo del usuario.
+        </p>
+
+        <h2>2. Servicios de terceros y publicidad</h2>
+        <p>
+          La aplicación utiliza servicios de terceros que pueden recopilar información utilizada
+          para identificar tu dispositivo con fines de publicidad, análisis técnico y prevención de
+          fraudes:
+        </p>
+        <ul>
+          <li>
+            <strong>Google Play Services</strong>
+          </li>
+          <li>
+            <strong>Google AdMob</strong> (identificadores de publicidad del dispositivo y datos
+            técnicos básicos para mostrar y medir anuncios)
+          </li>
+        </ul>
+        <p>
+          Puedes consultar la política de privacidad de Google y sus servicios aquí:
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://policies.google.com/privacy
+          </a>
+          .
+        </p>
+
+        <h2>3. Privacidad de menores</h2>
+        <p>
+          Este juego no está dirigido a menores de 13 años y no recopila conscientemente
+          información personal de niños. Si crees que algún menor ha proporcionado datos personales
+          a través de servicios de terceros integrados, contáctanos para tomar las medidas
+          correspondientes.
+        </p>
+
+        <h2>4. Cambios en esta política</h2>
+        <p>
+          Esta Política de Privacidad puede actualizarse ocasionalmente. Cualquier modificación se
+          publicará en esta misma página junto con su fecha de actualización.
+        </p>
+
+        <h2>5. Contacto</h2>
+        <p>
+          Si tienes preguntas o sugerencias sobre esta Política de Privacidad o sobre
+          <strong>Alchemical Mortar</strong>, puedes escribir directamente a:
+        </p>
+
+        <div class="contact-box">
+          <span class="contact-label">Correo de contacto (Voracium Studios)</span>
+          <a href="mailto:franciscogatica180@gmail.com" class="contact-email">
+            franciscogatica180@gmail.com
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Voracium Studios · Francisco Gatica</span>
+      <span>Política de Privacidad — Alchemical Mortar</span>
+    </footer>
+  </body>
+</html>
