@@ -22,6 +22,7 @@ import { LightboxModal } from './components/LightboxModal';
 import { Background3D } from './components/Background3D';
 import { PixelDitherFade } from './components/PixelDitherFade';
 import { PortraitParticles } from './components/PortraitParticles';
+import { PotionMortarArtwork } from './components/PotionMortarArtwork';
 import {
   PROFILE,
   PROJECTS,
@@ -346,7 +347,7 @@ export default function App() {
             </div>
 
             {filteredProjects.length > 0 ? (
-              <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {filteredProjects.map((project) => {
                   const hasImgError = projectImgErrors[project.id];
                   const canExpand = Boolean(project.imageSrc && !hasImgError);
@@ -386,6 +387,14 @@ export default function App() {
                               <span>Ampliar</span>
                             </span>
                           </button>
+                        ) : project.artworkVariant === 'potion-mortar' ? (
+                          <a
+                            href={project.internalUrl || './PotionMortar/'}
+                            aria-label={`Abrir página de ${project.title}`}
+                            className="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                          >
+                            <PotionMortarArtwork />
+                          </a>
                         ) : (
                           <div className="flex h-full w-full items-center justify-center bg-[#0C121E] px-6 text-center">
                             <span className="font-display text-sm font-medium text-slate-400">
@@ -436,6 +445,14 @@ export default function App() {
                               href={project.externalUrl}
                               target="_blank"
                               rel="noopener noreferrer"
+                              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-[#0E1626] px-4 py-2 text-xs font-semibold text-slate-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-sky-400/70 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                            >
+                              <span>{project.ctaLabel}</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          ) : project.internalUrl ? (
+                            <a
+                              href={project.internalUrl}
                               className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-[#0E1626] px-4 py-2 text-xs font-semibold text-slate-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-sky-400/70 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                             >
                               <span>{project.ctaLabel}</span>

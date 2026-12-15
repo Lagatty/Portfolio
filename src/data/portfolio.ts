@@ -1,6 +1,7 @@
 export type ProjectFilter =
   | 'Todos'
   | 'VR / Unreal'
+  | 'Móvil / Android'
   | 'IA & Python';
 
 export interface ProjectItem {
@@ -14,7 +15,9 @@ export interface ProjectItem {
   technologies: string[];
   imageSrc?: string;
   imageAlt?: string;
+  artworkVariant?: 'potion-mortar';
   externalUrl?: string;
+  internalUrl?: string;
   ctaLabel: string;
 }
 
@@ -90,6 +93,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const PROJECT_FILTERS: ProjectFilter[] = [
   'Todos',
   'VR / Unreal',
+  'Móvil / Android',
   'IA & Python',
 ];
 
@@ -131,5 +135,19 @@ export const PROJECTS: ProjectItem[] = [
     externalUrl:
       'https://store.steampowered.com/app/4592380/Veldrak_Dark_Revenant_Demo/?l=spanish',
     ctaLabel: 'Ver Demo en Steam',
+  },
+  {
+    id: 'potion-mortar',
+    title: 'Potion Mortar',
+    categoryLabel: 'Móvil / Android',
+    filterCategory: 'Móvil / Android',
+    statusLabel: 'En preparación para Google Play',
+    statusTone: 'developing',
+    description:
+      'Juego móvil gratuito desarrollado bajo el sello Voracium Studios, con guardado local en el dispositivo e integración de Google Play Services y Google AdMob.',
+    technologies: ['Android', 'Google Play Services', 'Google AdMob', 'Voracium Studios'],
+    artworkVariant: 'potion-mortar',
+    internalUrl: './PotionMortar/',
+    ctaLabel: 'Abrir página del juego',
   },
 ];

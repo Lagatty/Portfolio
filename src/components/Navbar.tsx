@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { label: 'Sobre mí', href: '#sobre-mi' },
   { label: 'Habilidades', href: '#habilidades' },
   { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Potion Mortar', href: './PotionMortar/' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
